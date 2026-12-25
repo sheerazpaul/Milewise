@@ -1,0 +1,7 @@
+*
+!planner/
+!planner/**
+!requirements.txt
+!manage.py
+**/__pycache__/
+**/*.pyc

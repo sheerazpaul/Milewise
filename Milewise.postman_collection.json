@@ -1,0 +1,375 @@
+{
+  "info": {
+    "name": "Milewise | Fuel planner",
+    "description": "Run in order against one server with the original CSV. Allow at least 1100 ms between requests when using public OSRM.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Plan interstate trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Oklahoma City, OK\",\n  \"finish\": \"Chicago, IL\",\n  \"mode\": \"practical\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const trip = pm.response.json();",
+              "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Full CSV and map\", () => {",
+              "  pm.expect(trip.sample_data).to.equal(false);",
+              "  pm.expect(trip.map_url).to.include(\"/map/\");",
+              "});",
+              "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
+              "  let tank = 0, cost = 0;",
+              "  const legs = trip.starting_fuel ? [trip.starting_fuel, ...trip.fuel_stops] : trip.fuel_stops;",
+              "  pm.expect(legs[0].mile).to.equal(0);",
+              "  legs.forEach((stop, i, all) => {",
+              "    const leg = (all[i+1] ? all[i+1].mile : trip.distance_miles) - stop.mile;",
+              "    tank += stop.gallons * 10;",
+              "    pm.expect(tank).to.be.at.most(500.000001);",
+              "    pm.expect(stop.range_after_miles).to.be.closeTo(tank, 0.000001);",
+              "    pm.expect(leg).to.be.within(0, tank + 0.000001);",
+              "    tank -= leg;",
+              "    cost += stop.gallons * Number(stop.price);",
+              "  });",
+              "  pm.expect(tank).to.be.closeTo(0, 0.000001);",
+              "  pm.expect(Number(trip.total_cost_usd)).to.be.closeTo(cost, 0.005001);",
+              "  pm.expect(Number(trip.premium_usd)).to.be.within(0,2);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repeat to check cache",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Oklahoma City, OK\",\n  \"finish\": \"Chicago, IL\",\n  \"mode\": \"practical\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const trip = pm.response.json();",
+              "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Full CSV and map\", () => {",
+              "  pm.expect(trip.sample_data).to.equal(false);",
+              "  pm.expect(trip.map_url).to.include(\"/map/\");",
+              "});",
+              "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
+              "  let tank = 0, cost = 0;",
+              "  const legs = trip.starting_fuel ? [trip.starting_fuel, ...trip.fuel_stops] : trip.fuel_stops;",
+              "  pm.expect(legs[0].mile).to.equal(0);",
+              "  legs.forEach((stop, i, all) => {",
+              "    const leg = (all[i+1] ? all[i+1].mile : trip.distance_miles) - stop.mile;",
+              "    tank += stop.gallons * 10;",
+              "    pm.expect(tank).to.be.at.most(500.000001);",
+              "    pm.expect(stop.range_after_miles).to.be.closeTo(tank, 0.000001);",
+              "    pm.expect(leg).to.be.within(0, tank + 0.000001);",
+              "    tank -= leg;",
+              "    cost += stop.gallons * Number(stop.price);",
+              "  });",
+              "  pm.expect(tank).to.be.closeTo(0, 0.000001);",
+              "  pm.expect(Number(trip.total_cost_usd)).to.be.closeTo(cost, 0.005001);",
+              "  pm.expect(Number(trip.premium_usd)).to.be.within(0,2);",
+              "});",
+              "pm.test(\"Cached plan\",()=>pm.expect(trip.plan_cache_hit).to.equal(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Compare minimum cost",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Oklahoma City, OK\",\n  \"finish\": \"Chicago, IL\",\n  \"mode\": \"cheapest\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const trip = pm.response.json();",
+              "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Full CSV and map\", () => {",
+              "  pm.expect(trip.sample_data).to.equal(false);",
+              "  pm.expect(trip.map_url).to.include(\"/map/\");",
+              "});",
+              "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
+              "  let tank = 0, cost = 0;",
+              "  const legs = trip.starting_fuel ? [trip.starting_fuel, ...trip.fuel_stops] : trip.fuel_stops;",
+              "  pm.expect(legs[0].mile).to.equal(0);",
+              "  legs.forEach((stop, i, all) => {",
+              "    const leg = (all[i+1] ? all[i+1].mile : trip.distance_miles) - stop.mile;",
+              "    tank += stop.gallons * 10;",
+              "    pm.expect(tank).to.be.at.most(500.000001);",
+              "    pm.expect(stop.range_after_miles).to.be.closeTo(tank, 0.000001);",
+              "    pm.expect(leg).to.be.within(0, tank + 0.000001);",
+              "    tank -= leg;",
+              "    cost += stop.gallons * Number(stop.price);",
+              "  });",
+              "  pm.expect(tank).to.be.closeTo(0, 0.000001);",
+              "  pm.expect(Number(trip.total_cost_usd)).to.be.closeTo(cost, 0.005001);",
+              "  pm.expect(Number(trip.premium_usd)).to.be.within(0,2);",
+              "});",
+              "pm.test(\"Zero premium\",()=>pm.expect(trip.premium_usd).to.equal(\"0.00\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Short trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Oklahoma City, OK\",\n  \"finish\": \"Tulsa, OK\",\n  \"mode\": \"practical\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const trip = pm.response.json();",
+              "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Full CSV and map\", () => {",
+              "  pm.expect(trip.sample_data).to.equal(false);",
+              "  pm.expect(trip.map_url).to.include(\"/map/\");",
+              "});",
+              "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
+              "  let tank = 0, cost = 0;",
+              "  const legs = trip.starting_fuel ? [trip.starting_fuel, ...trip.fuel_stops] : trip.fuel_stops;",
+              "  pm.expect(legs[0].mile).to.equal(0);",
+              "  legs.forEach((stop, i, all) => {",
+              "    const leg = (all[i+1] ? all[i+1].mile : trip.distance_miles) - stop.mile;",
+              "    tank += stop.gallons * 10;",
+              "    pm.expect(tank).to.be.at.most(500.000001);",
+              "    pm.expect(stop.range_after_miles).to.be.closeTo(tank, 0.000001);",
+              "    pm.expect(leg).to.be.within(0, tank + 0.000001);",
+              "    tank -= leg;",
+              "    cost += stop.gallons * Number(stop.price);",
+              "  });",
+              "  pm.expect(tank).to.be.closeTo(0, 0.000001);",
+              "  pm.expect(Number(trip.total_cost_usd)).to.be.closeTo(cost, 0.005001);",
+              "  pm.expect(Number(trip.premium_usd)).to.be.within(0,2);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid state",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Oklahoma City, OK\",\n  \"finish\": \"Toronto, ON\",\n  \"mode\": \"practical\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected error\",()=>{pm.response.to.have.status(400);pm.expect(pm.response.json().error).to.be.a(\"string\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid mode",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Oklahoma City, OK\",\n  \"finish\": \"Chicago, IL\",\n  \"mode\": \"fast\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected error\",()=>{pm.response.to.have.status(400);pm.expect(pm.response.json().error).to.be.a(\"string\")});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Los Angeles to New York with estimated starting fuel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Los Angeles, CA\",\n  \"finish\": \"New York, NY\",\n  \"mode\": \"practical\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const trip = pm.response.json();",
+              "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Full CSV and map\", () => {",
+              "  pm.expect(trip.sample_data).to.equal(false);",
+              "  pm.expect(trip.map_url).to.include(\"/map/\");",
+              "});",
+              "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
+              "  let tank = 0, cost = 0;",
+              "  const legs = trip.starting_fuel ? [trip.starting_fuel, ...trip.fuel_stops] : trip.fuel_stops;",
+              "  pm.expect(legs[0].mile).to.equal(0);",
+              "  legs.forEach((stop, i, all) => {",
+              "    const leg = (all[i+1] ? all[i+1].mile : trip.distance_miles) - stop.mile;",
+              "    tank += stop.gallons * 10;",
+              "    pm.expect(tank).to.be.at.most(500.000001);",
+              "    pm.expect(stop.range_after_miles).to.be.closeTo(tank, 0.000001);",
+              "    pm.expect(leg).to.be.within(0, tank + 0.000001);",
+              "    tank -= leg;",
+              "    cost += stop.gallons * Number(stop.price);",
+              "  });",
+              "  pm.expect(tank).to.be.closeTo(0, 0.000001);",
+              "  pm.expect(Number(trip.total_cost_usd)).to.be.closeTo(cost, 0.005001);",
+              "  pm.expect(Number(trip.premium_usd)).to.be.within(0,2);",
+              "});",
+              "pm.test(\"Estimated departure\",()=>pm.expect(trip.starting_fuel.price_source).to.include(\"CSV median\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Short trip with actual departure price",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Los Angeles, CA\",\n  \"finish\": \"San Diego, CA\",\n  \"departure_price_usd\": \"4.20\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const trip = pm.response.json();",
+              "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Full CSV and map\", () => {",
+              "  pm.expect(trip.sample_data).to.equal(false);",
+              "  pm.expect(trip.map_url).to.include(\"/map/\");",
+              "});",
+              "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
+              "  let tank = 0, cost = 0;",
+              "  const legs = trip.starting_fuel ? [trip.starting_fuel, ...trip.fuel_stops] : trip.fuel_stops;",
+              "  pm.expect(legs[0].mile).to.equal(0);",
+              "  legs.forEach((stop, i, all) => {",
+              "    const leg = (all[i+1] ? all[i+1].mile : trip.distance_miles) - stop.mile;",
+              "    tank += stop.gallons * 10;",
+              "    pm.expect(tank).to.be.at.most(500.000001);",
+              "    pm.expect(stop.range_after_miles).to.be.closeTo(tank, 0.000001);",
+              "    pm.expect(leg).to.be.within(0, tank + 0.000001);",
+              "    tank -= leg;",
+              "    cost += stop.gallons * Number(stop.price);",
+              "  });",
+              "  pm.expect(tank).to.be.closeTo(0, 0.000001);",
+              "  pm.expect(Number(trip.total_cost_usd)).to.be.closeTo(cost, 0.005001);",
+              "  pm.expect(Number(trip.premium_usd)).to.be.within(0,2);",
+              "});",
+              "pm.test(\"Price supplied\",()=>pm.expect(trip.starting_fuel.price).to.equal(\"4.20\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

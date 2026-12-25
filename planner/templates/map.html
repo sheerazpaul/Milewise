@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2237%22%20height%3D%2237%22%20viewBox%3D%220%200%2036%2036%22%20aria-hidden%3D%22true%22%3E%0A%20%20%20%20%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%2210%22%20fill%3D%22%2305694f%22/%3E%3Cpath%20d%3D%22M7%2026L12%2010L18%2021L24%2010L29%2026%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2229%22%20cy%3D%2226%22%20r%3D%223%22%20fill%3D%22%23ffbd5a%22/%3E%0A%20%20%3C/svg%3E">
+<title>Milewise | US fuel planner</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163730;--green:#05694f;--muted:#536b65;--line:#dbe5de;--paper:#f5f7f3}
+body{margin:0;padding:16px;display:grid;gap:16px;grid-template-columns:clamp(368px,32vw,434px) minmax(0,1fr);
+  color:var(--ink);background:var(--paper);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+aside,main{height:calc(100dvh - 32px);border:1px solid var(--line);border-radius:28px;background:white;overflow:hidden}
+aside{padding:25px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#becfc4 transparent}
+header,.row,h1,.vehicle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin-bottom:26px}h1{font-size:25px;letter-spacing:-1.1px;margin:0}
+h1 svg{background:var(--green);border-radius:12px}
+a,button,input,select,summary{font:inherit;color:inherit}
+a,button,select,summary{cursor:pointer}a,button{font-weight:600}
+header a,.example,#fit{border:1px solid var(--line);border-radius:99px;background:white;padding:8px 13px;text-decoration:none;font-size:13px}
+h2{font-size:21px;letter-spacing:-.65px;margin:0 0 12px}
+label,small,summary,.vehicle,p{font-size:13px;color:var(--muted)}
+label{display:block;font-weight:600}
+button,input,select{background:white;border:1px solid var(--line);border-radius:16px}
+button:hover,a:hover{border-color:var(--green);background:#f0f9f4}
+button:disabled{opacity:.65;cursor:wait}
+:focus-visible{outline:3px solid #de9526;outline-offset:2px}
+.locations{position:relative;border:1px solid var(--line);border-radius:20px;margin-bottom:16px}
+.locations label{padding:10px 54px 10px 40px;position:relative}
+.locations label+label{border-top:1px solid var(--line)}
+.locations label:before{content:"";position:absolute;left:16px;top:29px;width:8px;height:8px;background:white;border:3px solid var(--green);border-radius:50%}
+.locations label+label:before{background:#ffbe5c;border-color:#9c5d00;border-radius:4px}
+.locations:before{content:"";position:absolute;left:22px;top:45px;height:49px;border-left:2px dotted #aec2b6}
+.locations:focus-within{border-color:var(--green)}
+input,select{display:block;width:100%;padding:12px;font-size:16px;font-weight:600;color:var(--ink);margin:5px 0 12px}
+.locations input{padding:1px 0;margin:0;border:none;border-radius:4px}
+#swap{position:absolute;top:50%;right:12px;transform:translateY(-50%);width:37px;height:37px;border-radius:50%;font-size:19px;box-shadow:0 3px 7px #1833330d}
+select{font-size:15px}summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:9px}
+#submit{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--green);color:white;width:100%;border:none;border-radius:99px;padding:14px;margin-top:18px;font-size:16px}
+#submit:hover{background:#064f3e}
+.vehicle{justify-content:center;gap:12px;margin:14px 0;flex-wrap:wrap}
+.vehicle span+span:before{content:"·";margin-right:12px}
+#status:not(:empty){color:#893f14;padding:10px;border-radius:14px;background:#fff5e8}
+#examples{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+#examples small{display:block;margin-bottom:7px}.example{margin:0 4px 6px 0}
+#summary{background:#113e34;color:white;border-radius:22px;padding:18px;margin:18px 0}
+#summary small{color:#ceead9}#total{display:block;font-size:34px;line-height:1.25;letter-spacing:-1px;font-weight:650;margin:3px 0 8px}
+#stats{font-variant-numeric:tabular-nums;font-size:14px}#comparison{display:block;border-top:1px solid #ffffff35;margin-top:12px;padding-top:10px}
+#initial{padding:14px;background:#eff6ed;border-radius:16px}
+#stationHeading h2{margin:0 0 3px}#stops{margin:12px 0 18px}
+.stop{display:block;width:100%;text-align:left;padding:15px;border-radius:18px;margin:10px 0;overflow-wrap:anywhere}
+.stop small,.info small{font-weight:400;display:block;margin-top:5px}
+.stop strong{color:var(--green)}.stop[aria-pressed=true]{border-color:var(--green);background:#f0f9f4}
+main{position:relative;isolation:isolate}#map{height:100%;background:#deebe6}
+#fit,#warning{position:absolute;z-index:500;right:16px;top:16px;box-shadow:0 3px 14px #14261d17}
+#warning{top:70px;left:64px;background:white;padding:10px;border-radius:14px}
+.pin{display:grid;place-items:center;width:30px;height:30px;background:#ffbd5a;border:2px solid white;border-radius:50%;box-shadow:0 2px 6px #18333360;color:#173339;font:bold 14px system-ui}
+.end{background:#103b3b;color:white;position:relative}
+.end:after{content:"";position:absolute;top:26px;width:2px;height:25px;background:#103b3b;z-index:-1}
+#map .leaflet-tile-pane{filter:saturate(.52) brightness(1.02)}
+#map .leaflet-control-zoom{border:0;border-radius:20px;overflow:hidden;margin:16px;box-shadow:0 3px 14px #14261d25}
+#map .leaflet-control-zoom a{width:36px;height:36px;line-height:36px;color:var(--ink)}
+#map .leaflet-popup-content-wrapper{border-radius:18px}
+#map .leaflet-popup-content{font:14px/1.4 "Segoe UI",system-ui;color:var(--ink)}
+@media(max-width:760px){
+  body{display:flex;flex-direction:column;gap:12px;padding:12px}
+  aside{display:contents}header{margin:4px 5px}form,#results{background:white;padding:17px;border-radius:22px;border:1px solid var(--line)}
+  main{height:44dvh;min-height:275px;border-radius:22px}#results{order:3}
+  #summary{margin-top:0}#examples{display:none}.vehicle{margin:12px 0 0;gap:6px}.vehicle span+span:before{margin-right:6px}
+  #status:not(:empty){margin-top:12px}h2{font-size:19px}select{font-size:16px}
+}
+</style>
+</head>
+<body>
+<aside>
+<header>
+  <h1><svg width="37" height="37" viewBox="0 0 36 36" aria-hidden="true">
+    <path d="M7 26L12 10L18 21L24 10L29 26" fill="none" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="29" cy="26" r="3" fill="#ffbd5a"/>
+  </svg>Milewise</h1>
+  <a href="/docs/">API docs ↗</a>
+</header>
+<form>
+  <h2>Plan a US road trip</h2>
+  <div class="locations">
+    <label>From<input name="start" required maxlength="120" value="Oklahoma City, OK" placeholder="City, ST"></label>
+    <label>To<input name="finish" required maxlength="120" value="Chicago, IL" placeholder="City, ST"></label>
+    <button id="swap" type="button" aria-label="Swap cities">⇅</button>
+  </div>
+  <label>Fuel strategy<select name="mode">
+    <option value="practical">Practical · up to $2 extra</option>
+    <option value="cheapest">Lowest fuel cost</option>
+  </select></label>
+  <details id="priceOptions"><summary>Set a starting fuel price</summary>
+    <label>USD per gallon<input name="departure_price_usd" type="number" min="0.00000001" max="999.99999999" step="0.00000001" placeholder="Use CSV prices"></label>
+  </details>
+  <button id="submit"><span id="action">Plan trip</span><span aria-hidden="true">→</span></button>
+  <div class="vehicle"><span>10 MPG</span><span>50 gal tank</span><span>500 mi range</span></div>
+  <div role="status" id="status"></div>
+  <div id="examples"><small>Try another route</small>
+    <button type="button" class="example" data-start="Dallas, TX" data-finish="Denver, CO">Dallas → Denver</button>
+    <button type="button" class="example" data-start="Los Angeles, CA" data-finish="New York, NY">LA → NYC</button>
+  </div>
+</form>
+<section id="results" hidden>
+  <div id="summary"><small>Estimated fuel cost</small><output id="total"></output><div id="stats"></div><small id="comparison"></small></div>
+  <p id="initial"></p>
+  <div id="stationHeading"><h2>Fuel purchases</h2><small>Select a stop to see it on the map.</small></div>
+  <div id="stops"></div>
+  <details><summary>How this estimate works</summary><small id="note"></small></details>
+</section>
+</aside>
+<main>
+  <div id="map" aria-label="Interactive driving route"></div>
+  <button id="fit" hidden>Fit route</button>
+  <small id="warning" hidden>Basemap unavailable. Route and fuel estimates still work.</small>
+</main>
+{{ result|json_script:"trip" }}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const el=id=>document.getElementById(id), form=document.querySelector('form'), fields=form.elements;
+let map,layer;
+for(const button of document.querySelectorAll('.example')){
+  button.onclick=()=>{
+    fields.start.value=button.dataset.start;
+    fields.finish.value=button.dataset.finish;
+    fields.departure_price_usd.value='';
+    form.requestSubmit();
+  };
+}
+if(window.L){
+  map=L.map('map',{zoomSnap:.25,zoomAnimation:false}).fitBounds([[24,-125],[49,-67]]);
+  layer=L.featureGroup().addTo(map);
+  L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',{
+    maxZoom:19,maxNativeZoom:16,minZoom:3,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS</a> · OSRM'
+  }).on('tileerror',()=>el('warning').hidden=false)
+    .on('tileload',()=>el('warning').hidden=true).addTo(map);
+}else{
+  el('map').textContent='Map library unavailable. Fuel estimates are still available.';
+}
+function pin(point,label,end=false){
+  const icon=L.divIcon({className:'',html:'<span class="pin '+(end?'end':'')+'">'+label+'</span>',iconSize:[30,30],iconAnchor:end?[15,54]:[15,15]});
+  return L.marker([point[1],point[0]],{icon,title:String(label),zIndexOffset:end?0:100}).addTo(layer);
+}
+el('fit').onclick=()=>map.fitBounds(layer.getBounds(),{paddingTopLeft:[43,99],paddingBottomRight:[43,42],animate:false});
+el('swap').onclick=()=>{
+  [fields.start.value,fields.finish.value]=[fields.finish.value,fields.start.value];
+  fields.departure_price_usd.value='';
+};
+fields.start.oninput=()=>fields.departure_price_usd.value='';
+function show(r){
+  el('results').hidden=false;
+  el('examples').hidden=true;
+  el('stops').replaceChildren();
+  el('status').textContent=r.sample_data?'Demo prices · limited CSV sample':'';
+  el('total').textContent='$'+r.total_cost_usd;
+  el('stats').textContent=r.distance_miles.toFixed(1)+' mi · '+r.gallons.toFixed(2)+' gal · '+r.fuel_stops.length+(r.fuel_stops.length===1?' station stop':' station stops');
+  const initial=r.starting_fuel;
+  el('initial').hidden=!initial;
+  el('stationHeading').hidden=!r.fuel_stops.length;
+  if(initial){
+    el('initial').textContent='Starting fuel · '+initial.gallons.toFixed(3)+' gal at $'+initial.price+'/gal ('+initial.price_source+'). $'+initial.cost_usd+' included. '+initial.next_leg_miles.toFixed(1)+' mi to '+(r.fuel_stops.length?'first stop.':'destination.');
+    el('priceOptions').open=initial.price_source==='user supplied';
+    fields.departure_price_usd.value=initial.price_source==='user supplied'?initial.price:'';
+  }
+  el('comparison').textContent=Number(r.premium_usd)?'Fewer small purchases · $'+r.premium_usd+' above the $'+r.minimum_cost_usd+' minimum':'Lowest fuel cost on this route';
+  el('note').textContent=r.assumptions+' Check station access before travel.';
+  if(map){
+    layer.clearLayers();
+    L.geoJSON(r.geometry,{color:'white',weight:10}).addTo(layer);
+    L.geoJSON(r.geometry,{color:'#007162',weight:6}).addTo(layer);
+    const coords=r.geometry.coordinates;
+    pin(coords[0],'A',true).bindTooltip('Start');
+    pin(coords.at(-1),'B',true).bindTooltip('Destination');
+  }
+  r.fuel_stops.forEach((s,i)=>{
+    const card=document.createElement('button');
+    card.className='stop';
+    const title=document.createElement('span'),cost=document.createElement('strong');
+    title.className='row';
+    cost.textContent='$'+s.cost_usd;
+    title.append((i+1)+'. '+s.city,cost);
+    card.append(title);
+    for(const text of [s.name+' · '+s.address,
+      'Mile '+s.mile.toFixed(1)+' · '+s.gallons.toFixed(3)+' gal @ $'+Number(s.price).toFixed(3),
+      'Next leg '+s.next_leg_miles.toFixed(1)+' mi · '+s.range_after_miles.toFixed(1)+' mi available',
+      s.precision+' · '+s.offset_miles+' mi offset']){
+      const row=document.createElement('small');row.textContent=text;card.append(row);
+    }
+    el('stops').append(card);
+    if(map){
+      const info=document.createElement('div');
+      info.className='info';
+      info.append(...card.cloneNode(true).childNodes);
+
+      const marker=pin(s.point,i+1).bindPopup(info);
+      marker.on('popupopen',()=>card.setAttribute('aria-pressed','true'));
+      marker.on('popupclose',()=>card.setAttribute('aria-pressed','false'));
+      card.onclick=()=>{
+        el('map').scrollIntoView({block:'nearest'});
+        map.setView(marker.getLatLng(),11,{animate:false});marker.openPopup();
+      };
+    }
+  });
+  if(map){el('fit').hidden=false;el('fit').click()}
+}
+form.onsubmit=async event=>{
+  event.preventDefault();
+  const payload=Object.fromEntries(new FormData(form));
+  if(!payload.departure_price_usd)delete payload.departure_price_usd;
+  const body=JSON.stringify(payload);
+  for(const field of form.elements)field.disabled=true;
+  el('action').textContent='Finding route…';
+  el('status').textContent='';
+  try{
+    const res=await fetch('/api/v1/route/',{method:'POST',headers:{'Content-Type':'application/json'},body});
+    const r=await res.json();
+    if(!res.ok)throw Error(r.error);
+    show(r);history.replaceState(null,'',r.map_url);
+    if(matchMedia('(max-width:760px)').matches)el('map').scrollIntoView({block:'start'});
+  }catch(err){
+    el('status').textContent=err.message;
+    el('examples').hidden=false;
+    el('results').hidden=true;el('fit').hidden=true;layer?.clearLayers();history.replaceState(null,'','/');
+  }finally{el('action').textContent='Plan trip';for(const field of form.elements)field.disabled=false}
+};
+fields.departure_price_usd.oninvalid=()=>el('priceOptions').open=true;
+const trip=JSON.parse(el('trip').textContent);
+if(trip){for(const name of ['start','finish','mode'])fields[name].value=trip[name];show(trip)}
+</script></body></html>
