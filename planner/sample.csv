@@ -1,0 +1,363 @@
+OPIS Truckstop ID,Truckstop Name,Address,City,State,Retail Price
+DEMO-001,Demo Fuel 001,Simulated location,Oklahoma City,OK,3.09
+DEMO-002,Demo Fuel 002,Simulated location,Tulsa,OK,3.28
+DEMO-003,Demo Fuel 003,Simulated location,Claremore,OK,3.21
+DEMO-004,Demo Fuel 004,Simulated location,Miami,OK,3.25
+DEMO-005,Demo Fuel 005,Simulated location,Vinita,OK,3.31
+DEMO-006,Demo Fuel 006,Simulated location,Elk City,OK,3.28
+DEMO-007,Demo Fuel 007,Simulated location,Weatherford,OK,3.59
+DEMO-008,Demo Fuel 008,Simulated location,Ardmore,OK,3.11
+DEMO-009,Demo Fuel 009,Simulated location,Guymon,OK,3.42
+DEMO-010,Demo Fuel 010,Simulated location,Muskogee,OK,3.73
+DEMO-011,Demo Fuel 011,Simulated location,Joplin,MO,3.15
+DEMO-012,Demo Fuel 012,Simulated location,Springfield,MO,3.14
+DEMO-013,Demo Fuel 013,Simulated location,Lebanon,MO,3.36
+DEMO-014,Demo Fuel 014,Simulated location,Rolla,MO,3.35
+DEMO-015,Demo Fuel 015,Simulated location,Saint Louis,MO,3.19
+DEMO-016,Demo Fuel 016,Simulated location,Columbia,MO,3.22
+DEMO-017,Demo Fuel 017,Simulated location,Kansas City,MO,3.53
+DEMO-018,Demo Fuel 018,Simulated location,Sikeston,MO,3.05
+DEMO-019,Demo Fuel 019,Simulated location,Saint Joseph,MO,3.36
+DEMO-020,Demo Fuel 020,Simulated location,Hannibal,MO,3.67
+DEMO-021,Demo Fuel 021,Simulated location,Collinsville,IL,3.37
+DEMO-022,Demo Fuel 022,Simulated location,Litchfield,IL,3.50
+DEMO-023,Demo Fuel 023,Simulated location,Springfield,IL,3.02
+DEMO-024,Demo Fuel 024,Simulated location,Bloomington,IL,3.33
+DEMO-025,Demo Fuel 025,Simulated location,Pontiac,IL,3.64
+DEMO-026,Demo Fuel 026,Simulated location,Joliet,IL,3.16
+DEMO-027,Demo Fuel 027,Simulated location,Chicago,IL,3.47
+DEMO-028,Demo Fuel 028,Simulated location,Effingham,IL,3.78
+DEMO-029,Demo Fuel 029,Simulated location,Champaign,IL,3.30
+DEMO-030,Demo Fuel 030,Simulated location,Peoria,IL,3.61
+DEMO-031,Demo Fuel 031,Simulated location,Rockford,IL,3.13
+DEMO-032,Demo Fuel 032,Simulated location,Mount Vernon,IL,3.44
+DEMO-033,Demo Fuel 033,Simulated location,Quincy,IL,3.75
+DEMO-034,Demo Fuel 034,Simulated location,Dallas,TX,3.27
+DEMO-035,Demo Fuel 035,Simulated location,Fort Worth,TX,3.58
+DEMO-036,Demo Fuel 036,Simulated location,Denton,TX,3.10
+DEMO-037,Demo Fuel 037,Simulated location,Decatur,TX,3.41
+DEMO-038,Demo Fuel 038,Simulated location,Wichita Falls,TX,3.72
+DEMO-039,Demo Fuel 039,Simulated location,Childress,TX,3.24
+DEMO-040,Demo Fuel 040,Simulated location,Amarillo,TX,3.55
+DEMO-041,Demo Fuel 041,Simulated location,Dalhart,TX,3.07
+DEMO-042,Demo Fuel 042,Simulated location,Dumas,TX,3.38
+DEMO-043,Demo Fuel 043,Simulated location,Houston,TX,3.69
+DEMO-044,Demo Fuel 044,Simulated location,San Antonio,TX,3.21
+DEMO-045,Demo Fuel 045,Simulated location,Austin,TX,3.52
+DEMO-046,Demo Fuel 046,Simulated location,Waco,TX,3.04
+DEMO-047,Demo Fuel 047,Simulated location,Beaumont,TX,3.35
+DEMO-048,Demo Fuel 048,Simulated location,El Paso,TX,3.66
+DEMO-049,Demo Fuel 049,Simulated location,Midland,TX,3.18
+DEMO-050,Demo Fuel 050,Simulated location,Odessa,TX,3.49
+DEMO-051,Demo Fuel 051,Simulated location,Abilene,TX,3.01
+DEMO-052,Demo Fuel 052,Simulated location,Lubbock,TX,3.32
+DEMO-053,Demo Fuel 053,Simulated location,Van Horn,TX,3.63
+DEMO-054,Demo Fuel 054,Simulated location,Balmorhea,TX,3.15
+DEMO-055,Demo Fuel 055,Simulated location,Junction,TX,3.46
+DEMO-056,Demo Fuel 056,Simulated location,Texarkana,TX,3.77
+DEMO-057,Demo Fuel 057,Simulated location,Tyler,TX,3.29
+DEMO-058,Demo Fuel 058,Simulated location,Longview,TX,3.60
+DEMO-059,Demo Fuel 059,Simulated location,Laredo,TX,3.12
+DEMO-060,Demo Fuel 060,Simulated location,Clayton,NM,3.43
+DEMO-061,Demo Fuel 061,Simulated location,Raton,NM,3.74
+DEMO-062,Demo Fuel 062,Simulated location,Albuquerque,NM,3.26
+DEMO-063,Demo Fuel 063,Simulated location,Gallup,NM,3.57
+DEMO-064,Demo Fuel 064,Simulated location,Tucumcari,NM,3.09
+DEMO-065,Demo Fuel 065,Simulated location,Santa Fe,NM,3.40
+DEMO-066,Demo Fuel 066,Simulated location,Las Cruces,NM,3.71
+DEMO-067,Demo Fuel 067,Simulated location,Lordsburg,NM,3.23
+DEMO-068,Demo Fuel 068,Simulated location,Trinidad,CO,3.54
+DEMO-069,Demo Fuel 069,Simulated location,Pueblo,CO,3.06
+DEMO-070,Demo Fuel 070,Simulated location,Colorado Springs,CO,3.37
+DEMO-071,Demo Fuel 071,Simulated location,Denver,CO,3.68
+DEMO-072,Demo Fuel 072,Simulated location,Grand Junction,CO,3.20
+DEMO-073,Demo Fuel 073,Simulated location,Glenwood Springs,CO,3.51
+DEMO-074,Demo Fuel 074,Simulated location,Vail,CO,3.03
+DEMO-075,Demo Fuel 075,Simulated location,Limon,CO,3.34
+DEMO-076,Demo Fuel 076,Simulated location,Sterling,CO,3.65
+DEMO-077,Demo Fuel 077,Simulated location,Fort Collins,CO,3.17
+DEMO-078,Demo Fuel 078,Simulated location,Burlington,CO,3.48
+DEMO-079,Demo Fuel 079,Simulated location,Silverthorne,CO,3.00
+DEMO-080,Demo Fuel 080,Simulated location,Rifle,CO,3.31
+DEMO-081,Demo Fuel 081,Simulated location,Jean,NV,3.62
+DEMO-082,Demo Fuel 082,Simulated location,Las Vegas,NV,3.14
+DEMO-083,Demo Fuel 083,Simulated location,Mesquite,NV,3.45
+DEMO-084,Demo Fuel 084,Simulated location,Reno,NV,3.76
+DEMO-085,Demo Fuel 085,Simulated location,Winnemucca,NV,3.28
+DEMO-086,Demo Fuel 086,Simulated location,Elko,NV,3.59
+DEMO-087,Demo Fuel 087,Simulated location,West Wendover,NV,3.11
+DEMO-088,Demo Fuel 088,Simulated location,Saint George,UT,3.42
+DEMO-089,Demo Fuel 089,Simulated location,Cedar City,UT,3.73
+DEMO-090,Demo Fuel 090,Simulated location,Beaver,UT,3.25
+DEMO-091,Demo Fuel 091,Simulated location,Richfield,UT,3.56
+DEMO-092,Demo Fuel 092,Simulated location,Salina,UT,3.08
+DEMO-093,Demo Fuel 093,Simulated location,Green River,UT,3.39
+DEMO-094,Demo Fuel 094,Simulated location,Provo,UT,3.70
+DEMO-095,Demo Fuel 095,Simulated location,Salt Lake City,UT,3.22
+DEMO-096,Demo Fuel 096,Simulated location,Ogden,UT,3.53
+DEMO-097,Demo Fuel 097,Simulated location,Wendover,UT,3.05
+DEMO-098,Demo Fuel 098,Simulated location,San Diego,CA,4.26
+DEMO-099,Demo Fuel 099,Simulated location,Bakersfield,CA,4.57
+DEMO-100,Demo Fuel 100,Simulated location,Fresno,CA,4.09
+DEMO-101,Demo Fuel 101,Simulated location,Sacramento,CA,4.40
+DEMO-102,Demo Fuel 102,Simulated location,San Francisco,CA,3.92
+DEMO-103,Demo Fuel 103,Simulated location,Oakland,CA,4.23
+DEMO-104,Demo Fuel 104,Simulated location,San Jose,CA,4.54
+DEMO-105,Demo Fuel 105,Simulated location,Redding,CA,4.06
+DEMO-106,Demo Fuel 106,Simulated location,Barstow,CA,4.37
+DEMO-107,Demo Fuel 107,Simulated location,Needles,CA,4.68
+DEMO-108,Demo Fuel 108,Simulated location,Indio,CA,4.20
+DEMO-109,Demo Fuel 109,Simulated location,Blythe,CA,4.51
+DEMO-110,Demo Fuel 110,Simulated location,El Centro,CA,4.03
+DEMO-111,Demo Fuel 111,Simulated location,Santa Barbara,CA,4.34
+DEMO-112,Demo Fuel 112,Simulated location,Monterey,CA,4.65
+DEMO-113,Demo Fuel 113,Simulated location,Stockton,CA,4.17
+DEMO-114,Demo Fuel 114,Simulated location,Modesto,CA,4.48
+DEMO-115,Demo Fuel 115,Simulated location,Bishop,CA,4.00
+DEMO-116,Demo Fuel 116,Simulated location,Kingman,AZ,3.41
+DEMO-117,Demo Fuel 117,Simulated location,Flagstaff,AZ,3.72
+DEMO-118,Demo Fuel 118,Simulated location,Holbrook,AZ,3.24
+DEMO-119,Demo Fuel 119,Simulated location,Phoenix,AZ,3.55
+DEMO-120,Demo Fuel 120,Simulated location,Tucson,AZ,3.07
+DEMO-121,Demo Fuel 121,Simulated location,Yuma,AZ,3.38
+DEMO-122,Demo Fuel 122,Simulated location,Winslow,AZ,3.69
+DEMO-123,Demo Fuel 123,Simulated location,Benson,AZ,3.21
+DEMO-124,Demo Fuel 124,Simulated location,Hays,KS,3.52
+DEMO-125,Demo Fuel 125,Simulated location,Salina,KS,3.04
+DEMO-126,Demo Fuel 126,Simulated location,Topeka,KS,3.35
+DEMO-127,Demo Fuel 127,Simulated location,Lawrence,KS,3.66
+DEMO-128,Demo Fuel 128,Simulated location,Wichita,KS,3.18
+DEMO-129,Demo Fuel 129,Simulated location,Colby,KS,3.49
+DEMO-130,Demo Fuel 130,Simulated location,Goodland,KS,3.01
+DEMO-131,Demo Fuel 131,Simulated location,Emporia,KS,3.32
+DEMO-132,Demo Fuel 132,Simulated location,Kansas City,KS,3.63
+DEMO-133,Demo Fuel 133,Simulated location,Sidney,NE,3.15
+DEMO-134,Demo Fuel 134,Simulated location,North Platte,NE,3.46
+DEMO-135,Demo Fuel 135,Simulated location,Kearney,NE,3.77
+DEMO-136,Demo Fuel 136,Simulated location,Grand Island,NE,3.29
+DEMO-137,Demo Fuel 137,Simulated location,Lincoln,NE,3.60
+DEMO-138,Demo Fuel 138,Simulated location,Omaha,NE,3.12
+DEMO-139,Demo Fuel 139,Simulated location,Council Bluffs,IA,3.43
+DEMO-140,Demo Fuel 140,Simulated location,Des Moines,IA,3.74
+DEMO-141,Demo Fuel 141,Simulated location,Iowa City,IA,3.26
+DEMO-142,Demo Fuel 142,Simulated location,Davenport,IA,3.57
+DEMO-143,Demo Fuel 143,Simulated location,Ames,IA,3.09
+DEMO-144,Demo Fuel 144,Simulated location,Sioux City,IA,3.40
+DEMO-145,Demo Fuel 145,Simulated location,Waterloo,IA,3.71
+DEMO-146,Demo Fuel 146,Simulated location,Terre Haute,IN,3.23
+DEMO-147,Demo Fuel 147,Simulated location,Indianapolis,IN,3.54
+DEMO-148,Demo Fuel 148,Simulated location,Richmond,IN,3.06
+DEMO-149,Demo Fuel 149,Simulated location,South Bend,IN,3.37
+DEMO-150,Demo Fuel 150,Simulated location,Gary,IN,3.68
+DEMO-151,Demo Fuel 151,Simulated location,Evansville,IN,3.20
+DEMO-152,Demo Fuel 152,Simulated location,Fort Wayne,IN,3.51
+DEMO-153,Demo Fuel 153,Simulated location,Lafayette,IN,3.03
+DEMO-154,Demo Fuel 154,Simulated location,Jeffersonville,IN,3.34
+DEMO-155,Demo Fuel 155,Simulated location,Elkhart,IN,3.65
+DEMO-156,Demo Fuel 156,Simulated location,Dayton,OH,3.17
+DEMO-157,Demo Fuel 157,Simulated location,Columbus,OH,3.48
+DEMO-158,Demo Fuel 158,Simulated location,Cambridge,OH,3.00
+DEMO-159,Demo Fuel 159,Simulated location,Zanesville,OH,3.31
+DEMO-160,Demo Fuel 160,Simulated location,Cleveland,OH,3.62
+DEMO-161,Demo Fuel 161,Simulated location,Toledo,OH,3.14
+DEMO-162,Demo Fuel 162,Simulated location,Cincinnati,OH,3.45
+DEMO-163,Demo Fuel 163,Simulated location,Youngstown,OH,3.76
+DEMO-164,Demo Fuel 164,Simulated location,Akron,OH,3.28
+DEMO-165,Demo Fuel 165,Simulated location,Mansfield,OH,3.59
+DEMO-166,Demo Fuel 166,Simulated location,Springfield,OH,3.11
+DEMO-167,Demo Fuel 167,Simulated location,Wheeling,WV,3.42
+DEMO-168,Demo Fuel 168,Simulated location,Morgantown,WV,3.73
+DEMO-169,Demo Fuel 169,Simulated location,Charleston,WV,3.25
+DEMO-170,Demo Fuel 170,Simulated location,Beckley,WV,3.56
+DEMO-171,Demo Fuel 171,Simulated location,Martinsburg,WV,3.08
+DEMO-172,Demo Fuel 172,Simulated location,Pittsburgh,PA,3.39
+DEMO-173,Demo Fuel 173,Simulated location,Washington,PA,3.70
+DEMO-174,Demo Fuel 174,Simulated location,Somerset,PA,3.22
+DEMO-175,Demo Fuel 175,Simulated location,Bedford,PA,3.53
+DEMO-176,Demo Fuel 176,Simulated location,Harrisburg,PA,3.05
+DEMO-177,Demo Fuel 177,Simulated location,Carlisle,PA,3.36
+DEMO-178,Demo Fuel 178,Simulated location,Allentown,PA,3.67
+DEMO-179,Demo Fuel 179,Simulated location,Reading,PA,3.19
+DEMO-180,Demo Fuel 180,Simulated location,Philadelphia,PA,3.50
+DEMO-181,Demo Fuel 181,Simulated location,Scranton,PA,3.02
+DEMO-182,Demo Fuel 182,Simulated location,Erie,PA,3.33
+DEMO-183,Demo Fuel 183,Simulated location,State College,PA,3.64
+DEMO-184,Demo Fuel 184,Simulated location,DuBois,PA,3.16
+DEMO-185,Demo Fuel 185,Simulated location,Bloomsburg,PA,3.47
+DEMO-186,Demo Fuel 186,Simulated location,Stroudsburg,PA,3.78
+DEMO-187,Demo Fuel 187,Simulated location,Hazleton,PA,3.30
+DEMO-188,Demo Fuel 188,Simulated location,York,PA,3.61
+DEMO-189,Demo Fuel 189,Simulated location,Newark,NJ,3.13
+DEMO-190,Demo Fuel 190,Simulated location,Trenton,NJ,3.44
+DEMO-191,Demo Fuel 191,Simulated location,Edison,NJ,3.75
+DEMO-192,Demo Fuel 192,Simulated location,Parsippany,NJ,3.27
+DEMO-193,Demo Fuel 193,Simulated location,Fort Lee,NJ,3.58
+DEMO-194,Demo Fuel 194,Simulated location,New York,NY,3.10
+DEMO-195,Demo Fuel 195,Simulated location,Albany,NY,3.41
+DEMO-196,Demo Fuel 196,Simulated location,Buffalo,NY,3.72
+DEMO-197,Demo Fuel 197,Simulated location,Syracuse,NY,3.24
+DEMO-198,Demo Fuel 198,Simulated location,Rochester,NY,3.55
+DEMO-199,Demo Fuel 199,Simulated location,Binghamton,NY,3.07
+DEMO-200,Demo Fuel 200,Simulated location,Utica,NY,3.38
+DEMO-201,Demo Fuel 201,Simulated location,Newburgh,NY,3.69
+DEMO-202,Demo Fuel 202,Simulated location,New Haven,CT,3.21
+DEMO-203,Demo Fuel 203,Simulated location,Hartford,CT,3.52
+DEMO-204,Demo Fuel 204,Simulated location,Stamford,CT,3.04
+DEMO-205,Demo Fuel 205,Simulated location,New London,CT,3.35
+DEMO-206,Demo Fuel 206,Simulated location,Providence,RI,3.66
+DEMO-207,Demo Fuel 207,Simulated location,Boston,MA,3.18
+DEMO-208,Demo Fuel 208,Simulated location,Worcester,MA,3.49
+DEMO-209,Demo Fuel 209,Simulated location,Springfield,MA,3.01
+DEMO-210,Demo Fuel 210,Simulated location,Manchester,NH,3.32
+DEMO-211,Demo Fuel 211,Simulated location,Portsmouth,NH,3.63
+DEMO-212,Demo Fuel 212,Simulated location,Burlington,VT,3.15
+DEMO-213,Demo Fuel 213,Simulated location,Portland,ME,3.46
+DEMO-214,Demo Fuel 214,Simulated location,Bangor,ME,3.77
+DEMO-215,Demo Fuel 215,Simulated location,Wilmington,DE,3.29
+DEMO-216,Demo Fuel 216,Simulated location,Baltimore,MD,3.60
+DEMO-217,Demo Fuel 217,Simulated location,Frederick,MD,3.12
+DEMO-218,Demo Fuel 218,Simulated location,Hagerstown,MD,3.43
+DEMO-219,Demo Fuel 219,Simulated location,Washington,DC,3.74
+DEMO-220,Demo Fuel 220,Simulated location,Richmond,VA,3.26
+DEMO-221,Demo Fuel 221,Simulated location,Fredericksburg,VA,3.57
+DEMO-222,Demo Fuel 222,Simulated location,Roanoke,VA,3.09
+DEMO-223,Demo Fuel 223,Simulated location,Wytheville,VA,3.40
+DEMO-224,Demo Fuel 224,Simulated location,Harrisonburg,VA,3.71
+DEMO-225,Demo Fuel 225,Simulated location,Winchester,VA,3.23
+DEMO-226,Demo Fuel 226,Simulated location,Norfolk,VA,3.54
+DEMO-227,Demo Fuel 227,Simulated location,Petersburg,VA,3.06
+DEMO-228,Demo Fuel 228,Simulated location,Bristol,VA,3.37
+DEMO-229,Demo Fuel 229,Simulated location,Fayetteville,NC,3.68
+DEMO-230,Demo Fuel 230,Simulated location,Lumberton,NC,3.20
+DEMO-231,Demo Fuel 231,Simulated location,Rocky Mount,NC,3.51
+DEMO-232,Demo Fuel 232,Simulated location,Raleigh,NC,3.03
+DEMO-233,Demo Fuel 233,Simulated location,Durham,NC,3.34
+DEMO-234,Demo Fuel 234,Simulated location,Charlotte,NC,3.65
+DEMO-235,Demo Fuel 235,Simulated location,Greensboro,NC,3.17
+DEMO-236,Demo Fuel 236,Simulated location,Asheville,NC,3.48
+DEMO-237,Demo Fuel 237,Simulated location,Wilmington,NC,3.00
+DEMO-238,Demo Fuel 238,Simulated location,Florence,SC,3.31
+DEMO-239,Demo Fuel 239,Simulated location,Columbia,SC,3.62
+DEMO-240,Demo Fuel 240,Simulated location,Charleston,SC,3.14
+DEMO-241,Demo Fuel 241,Simulated location,Greenville,SC,3.45
+DEMO-242,Demo Fuel 242,Simulated location,Spartanburg,SC,3.76
+DEMO-243,Demo Fuel 243,Simulated location,Walterboro,SC,3.28
+DEMO-244,Demo Fuel 244,Simulated location,Savannah,GA,3.59
+DEMO-245,Demo Fuel 245,Simulated location,Atlanta,GA,3.11
+DEMO-246,Demo Fuel 246,Simulated location,Macon,GA,3.42
+DEMO-247,Demo Fuel 247,Simulated location,Valdosta,GA,3.73
+DEMO-248,Demo Fuel 248,Simulated location,Brunswick,GA,3.25
+DEMO-249,Demo Fuel 249,Simulated location,Augusta,GA,3.56
+DEMO-250,Demo Fuel 250,Simulated location,Dalton,GA,3.08
+DEMO-251,Demo Fuel 251,Simulated location,Tifton,GA,3.39
+DEMO-252,Demo Fuel 252,Simulated location,Jacksonville,FL,3.70
+DEMO-253,Demo Fuel 253,Simulated location,Orlando,FL,3.22
+DEMO-254,Demo Fuel 254,Simulated location,Daytona Beach,FL,3.53
+DEMO-255,Demo Fuel 255,Simulated location,Miami,FL,3.05
+DEMO-256,Demo Fuel 256,Simulated location,Fort Lauderdale,FL,3.36
+DEMO-257,Demo Fuel 257,Simulated location,West Palm Beach,FL,3.67
+DEMO-258,Demo Fuel 258,Simulated location,Melbourne,FL,3.19
+DEMO-259,Demo Fuel 259,Simulated location,Tampa,FL,3.50
+DEMO-260,Demo Fuel 260,Simulated location,Tallahassee,FL,3.02
+DEMO-261,Demo Fuel 261,Simulated location,Pensacola,FL,3.33
+DEMO-262,Demo Fuel 262,Simulated location,Gainesville,FL,3.64
+DEMO-263,Demo Fuel 263,Simulated location,Ocala,FL,3.16
+DEMO-264,Demo Fuel 264,Simulated location,Fort Myers,FL,3.47
+DEMO-265,Demo Fuel 265,Simulated location,Lake City,FL,3.78
+DEMO-266,Demo Fuel 266,Simulated location,Birmingham,AL,3.30
+DEMO-267,Demo Fuel 267,Simulated location,Montgomery,AL,3.61
+DEMO-268,Demo Fuel 268,Simulated location,Mobile,AL,3.13
+DEMO-269,Demo Fuel 269,Simulated location,Tuscaloosa,AL,3.44
+DEMO-270,Demo Fuel 270,Simulated location,Huntsville,AL,3.75
+DEMO-271,Demo Fuel 271,Simulated location,Jackson,MS,3.27
+DEMO-272,Demo Fuel 272,Simulated location,Meridian,MS,3.58
+DEMO-273,Demo Fuel 273,Simulated location,Biloxi,MS,3.10
+DEMO-274,Demo Fuel 274,Simulated location,Tupelo,MS,3.41
+DEMO-275,Demo Fuel 275,Simulated location,New Orleans,LA,3.72
+DEMO-276,Demo Fuel 276,Simulated location,Baton Rouge,LA,3.24
+DEMO-277,Demo Fuel 277,Simulated location,Lafayette,LA,3.55
+DEMO-278,Demo Fuel 278,Simulated location,Lake Charles,LA,3.07
+DEMO-279,Demo Fuel 279,Simulated location,Shreveport,LA,3.38
+DEMO-280,Demo Fuel 280,Simulated location,Monroe,LA,3.69
+DEMO-281,Demo Fuel 281,Simulated location,Little Rock,AR,3.21
+DEMO-282,Demo Fuel 282,Simulated location,Fort Smith,AR,3.52
+DEMO-283,Demo Fuel 283,Simulated location,West Memphis,AR,3.04
+DEMO-284,Demo Fuel 284,Simulated location,Russellville,AR,3.35
+DEMO-285,Demo Fuel 285,Simulated location,Texarkana,AR,3.66
+DEMO-286,Demo Fuel 286,Simulated location,Nashville,TN,3.18
+DEMO-287,Demo Fuel 287,Simulated location,Memphis,TN,3.49
+DEMO-288,Demo Fuel 288,Simulated location,Jackson,TN,3.01
+DEMO-289,Demo Fuel 289,Simulated location,Knoxville,TN,3.32
+DEMO-290,Demo Fuel 290,Simulated location,Chattanooga,TN,3.63
+DEMO-291,Demo Fuel 291,Simulated location,Cookeville,TN,3.15
+DEMO-292,Demo Fuel 292,Simulated location,Louisville,KY,3.46
+DEMO-293,Demo Fuel 293,Simulated location,Lexington,KY,3.77
+DEMO-294,Demo Fuel 294,Simulated location,Bowling Green,KY,3.29
+DEMO-295,Demo Fuel 295,Simulated location,Paducah,KY,3.60
+DEMO-296,Demo Fuel 296,Simulated location,London,KY,3.12
+DEMO-297,Demo Fuel 297,Simulated location,Detroit,MI,3.43
+DEMO-298,Demo Fuel 298,Simulated location,Ann Arbor,MI,3.74
+DEMO-299,Demo Fuel 299,Simulated location,Grand Rapids,MI,3.26
+DEMO-300,Demo Fuel 300,Simulated location,Lansing,MI,3.57
+DEMO-301,Demo Fuel 301,Simulated location,Flint,MI,3.09
+DEMO-302,Demo Fuel 302,Simulated location,Kalamazoo,MI,3.40
+DEMO-303,Demo Fuel 303,Simulated location,Saginaw,MI,3.71
+DEMO-304,Demo Fuel 304,Simulated location,Milwaukee,WI,3.23
+DEMO-305,Demo Fuel 305,Simulated location,Madison,WI,3.54
+DEMO-306,Demo Fuel 306,Simulated location,Eau Claire,WI,3.06
+DEMO-307,Demo Fuel 307,Simulated location,Green Bay,WI,3.37
+DEMO-308,Demo Fuel 308,Simulated location,La Crosse,WI,3.68
+DEMO-309,Demo Fuel 309,Simulated location,Minneapolis,MN,3.20
+DEMO-310,Demo Fuel 310,Simulated location,Saint Paul,MN,3.51
+DEMO-311,Demo Fuel 311,Simulated location,Duluth,MN,3.03
+DEMO-312,Demo Fuel 312,Simulated location,Rochester,MN,3.34
+DEMO-313,Demo Fuel 313,Simulated location,Saint Cloud,MN,3.65
+DEMO-314,Demo Fuel 314,Simulated location,Albert Lea,MN,3.17
+DEMO-315,Demo Fuel 315,Simulated location,Fargo,ND,3.48
+DEMO-316,Demo Fuel 316,Simulated location,Bismarck,ND,3.00
+DEMO-317,Demo Fuel 317,Simulated location,Dickinson,ND,3.31
+DEMO-318,Demo Fuel 318,Simulated location,Grand Forks,ND,3.62
+DEMO-319,Demo Fuel 319,Simulated location,Sioux Falls,SD,3.14
+DEMO-320,Demo Fuel 320,Simulated location,Rapid City,SD,3.45
+DEMO-321,Demo Fuel 321,Simulated location,Mitchell,SD,3.76
+DEMO-322,Demo Fuel 322,Simulated location,Chamberlain,SD,3.28
+DEMO-323,Demo Fuel 323,Simulated location,Cheyenne,WY,3.59
+DEMO-324,Demo Fuel 324,Simulated location,Laramie,WY,3.11
+DEMO-325,Demo Fuel 325,Simulated location,Rawlins,WY,3.42
+DEMO-326,Demo Fuel 326,Simulated location,Rock Springs,WY,3.73
+DEMO-327,Demo Fuel 327,Simulated location,Evanston,WY,3.25
+DEMO-328,Demo Fuel 328,Simulated location,Casper,WY,3.56
+DEMO-329,Demo Fuel 329,Simulated location,Sheridan,WY,3.08
+DEMO-330,Demo Fuel 330,Simulated location,Gillette,WY,3.39
+DEMO-331,Demo Fuel 331,Simulated location,Billings,MT,3.70
+DEMO-332,Demo Fuel 332,Simulated location,Bozeman,MT,3.22
+DEMO-333,Demo Fuel 333,Simulated location,Butte,MT,3.53
+DEMO-334,Demo Fuel 334,Simulated location,Missoula,MT,3.05
+DEMO-335,Demo Fuel 335,Simulated location,Miles City,MT,3.36
+DEMO-336,Demo Fuel 336,Simulated location,Glendive,MT,3.67
+DEMO-337,Demo Fuel 337,Simulated location,Great Falls,MT,3.19
+DEMO-338,Demo Fuel 338,Simulated location,Boise,ID,3.50
+DEMO-339,Demo Fuel 339,Simulated location,Twin Falls,ID,3.02
+DEMO-340,Demo Fuel 340,Simulated location,Pocatello,ID,3.33
+DEMO-341,Demo Fuel 341,Simulated location,Idaho Falls,ID,3.64
+DEMO-342,Demo Fuel 342,Simulated location,Coeur D Alene,ID,3.16
+DEMO-343,Demo Fuel 343,Simulated location,Portland,OR,3.47
+DEMO-344,Demo Fuel 344,Simulated location,Salem,OR,3.78
+DEMO-345,Demo Fuel 345,Simulated location,Eugene,OR,3.30
+DEMO-346,Demo Fuel 346,Simulated location,Medford,OR,3.61
+DEMO-347,Demo Fuel 347,Simulated location,Bend,OR,3.13
+DEMO-348,Demo Fuel 348,Simulated location,Pendleton,OR,3.44
+DEMO-349,Demo Fuel 349,Simulated location,Ontario,OR,3.75
+DEMO-350,Demo Fuel 350,Simulated location,La Grande,OR,3.27
+DEMO-351,Demo Fuel 351,Simulated location,The Dalles,OR,3.58
+DEMO-352,Demo Fuel 352,Simulated location,Seattle,WA,3.10
+DEMO-353,Demo Fuel 353,Simulated location,Tacoma,WA,3.41
+DEMO-354,Demo Fuel 354,Simulated location,Olympia,WA,3.72
+DEMO-355,Demo Fuel 355,Simulated location,Spokane,WA,3.24
+DEMO-356,Demo Fuel 356,Simulated location,Yakima,WA,3.55
+DEMO-357,Demo Fuel 357,Simulated location,Ellensburg,WA,3.07
+DEMO-358,Demo Fuel 358,Simulated location,Moses Lake,WA,3.38
+DEMO-359,Demo Fuel 359,Simulated location,Vancouver,WA,3.69
+DEMO-360,Demo Fuel 360,Simulated location,Anchorage,AK,3.21
+DEMO-361,Demo Fuel 361,Simulated location,Fairbanks,AK,3.52
+DEMO-362,Demo Fuel 362,Simulated location,Honolulu,HI,3.04

@@ -3,7 +3,7 @@
 import csv
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from statistics import median
@@ -127,20 +127,26 @@ def build(path, lookup, overrides=None, points=None):
     )
 
 
-if __name__ == "__main__":
-    import sys
+SAMPLE = Path(__file__).with_name("sample.csv")
 
-    folder = Path("data")
+
+def prepare(folder=Path("data"), source=None):
+    folder.mkdir(parents=True, exist_ok=True)
     full = folder / "fuel-prices-for-be-assessment.csv"
-    source = Path(sys.argv[1]) if len(sys.argv) > 1 else full
+    if source is None:
+        source = full if full.is_file() else SAMPLE
     extra = folder / "coordinates.json"
+    demo = source.name == "sample.csv"
+    print(
+        "Demo mode: fictional stations and prices" if demo else f"Loading {source}",
+        flush=True,
+    )
     data = build(
         source,
         cities(),
-        json.loads(extra.read_text()) if extra.exists() else {},
-        exits.index(),
+        json.loads(extra.read_text()) if not demo and extra.exists() else {},
+        {} if demo else exits.index(folder / "exits"),
     )
-    from collections import Counter
 
     print(Counter(item["precision"] for item in data["stations"]))
     tmp = folder / "catalog.tmp"
@@ -155,3 +161,9 @@ if __name__ == "__main__":
         data["skipped"],
         "unmatched or invalid",
     )
+
+
+if __name__ == "__main__":
+    import sys
+
+    prepare(source=Path(sys.argv[1]) if len(sys.argv) > 1 else None)

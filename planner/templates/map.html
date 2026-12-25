@@ -157,7 +157,7 @@ function show(r){
   el('results').hidden=false;
   el('examples').hidden=true;
   el('stops').replaceChildren();
-  el('status').textContent=r.sample_data?'Demo prices · limited CSV sample':'';
+  el('status').textContent=r.sample_data?'Demo · fictional stations and prices. The driving route is real.':'';
   el('total').textContent='$'+r.total_cost_usd;
   el('stats').textContent=r.distance_miles.toFixed(1)+' mi · '+r.gallons.toFixed(2)+' gal · '+r.fuel_stops.length+(r.fuel_stops.length===1?' station stop':' station stops');
   const initial=r.starting_fuel;

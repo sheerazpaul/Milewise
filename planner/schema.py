@@ -104,7 +104,7 @@ trip = obj(
     geometry=obj(type={**string, "enum": ["LineString"]}, coordinates=array(point, 2)),
     routing_cache_hit=boolean,
     plan_cache_hit=boolean,
-    sample_data=boolean,
+    sample_data={**boolean, "description": "True for the bundled fictional demo CSV."},
     assumptions=string,
     map_url={**string, "format": "uri"},
 )

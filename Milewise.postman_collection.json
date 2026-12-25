@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Milewise | Fuel planner",
-    "description": "Run in order against one server with the original CSV. Allow at least 1100 ms between requests when using public OSRM.",
+    "description": "Run in order against one server with either the demo or the assessment CSV. Allow at least 1100 ms between requests when using public OSRM.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -35,8 +35,8 @@
             "exec": [
               "const trip = pm.response.json();",
               "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Full CSV and map\", () => {",
-              "  pm.expect(trip.sample_data).to.equal(false);",
+              "pm.test(\"Dataset flag and map\", () => {",
+              "  pm.expect(trip.sample_data).to.be.a('boolean');",
               "  pm.expect(trip.map_url).to.include(\"/map/\");",
               "});",
               "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
@@ -85,8 +85,8 @@
             "exec": [
               "const trip = pm.response.json();",
               "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Full CSV and map\", () => {",
-              "  pm.expect(trip.sample_data).to.equal(false);",
+              "pm.test(\"Dataset flag and map\", () => {",
+              "  pm.expect(trip.sample_data).to.be.a('boolean');",
               "  pm.expect(trip.map_url).to.include(\"/map/\");",
               "});",
               "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
@@ -136,8 +136,8 @@
             "exec": [
               "const trip = pm.response.json();",
               "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Full CSV and map\", () => {",
-              "  pm.expect(trip.sample_data).to.equal(false);",
+              "pm.test(\"Dataset flag and map\", () => {",
+              "  pm.expect(trip.sample_data).to.be.a('boolean');",
               "  pm.expect(trip.map_url).to.include(\"/map/\");",
               "});",
               "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
@@ -187,8 +187,8 @@
             "exec": [
               "const trip = pm.response.json();",
               "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Full CSV and map\", () => {",
-              "  pm.expect(trip.sample_data).to.equal(false);",
+              "pm.test(\"Dataset flag and map\", () => {",
+              "  pm.expect(trip.sample_data).to.be.a('boolean');",
               "  pm.expect(trip.map_url).to.include(\"/map/\");",
               "});",
               "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
@@ -293,8 +293,8 @@
             "exec": [
               "const trip = pm.response.json();",
               "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Full CSV and map\", () => {",
-              "  pm.expect(trip.sample_data).to.equal(false);",
+              "pm.test(\"Dataset flag and map\", () => {",
+              "  pm.expect(trip.sample_data).to.be.a('boolean');",
               "  pm.expect(trip.map_url).to.include(\"/map/\");",
               "});",
               "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",
@@ -344,8 +344,8 @@
             "exec": [
               "const trip = pm.response.json();",
               "pm.test(\"Route returned\", () => pm.response.to.have.status(200));",
-              "pm.test(\"Full CSV and map\", () => {",
-              "  pm.expect(trip.sample_data).to.equal(false);",
+              "pm.test(\"Dataset flag and map\", () => {",
+              "  pm.expect(trip.sample_data).to.be.a('boolean');",
               "  pm.expect(trip.map_url).to.include(\"/map/\");",
               "});",
               "pm.test(\"Every leg is reachable and the fuel expense reconciles\", () => {",

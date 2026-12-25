@@ -6,26 +6,54 @@ A Django fuel planner for US road trips. Enter two postal cities, compare fuel s
 
 ## Quick start
 
-Place the original assessment file at `data/fuel-prices-for-be-assessment.csv`. The CSV and generated files stay local. From the project root in PowerShell, run the following commands.
+Install **Python 3.13** and Git. Clone the public repository, then run one command from the project folder. No manual CSV setup, highway download, API key or database is required for the demo.
 
-```powershell
-py -3.13 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m planner.fetch_exits
-.venv\Scripts\python -m planner.catalog
-.venv\Scripts\python manage.py test
-.venv\Scripts\python manage.py runserver 127.0.0.1:8000 --noreload
+```sh
+git clone https://github.com/sheerazpaul/Milewise.git
+cd Milewise
 ```
 
-On macOS or Linux use `python3.13` to create the environment and `.venv/bin/python` for subsequent commands. The optional exit download streams a large pinned [Travel Mapping archive](https://github.com/TravelMapping/HighwayData/tree/c7b9dc597ede04da2da06d23d8af43fa25f879cb) to temporary storage and keeps US interstate files. Skip it to use only city estimates and local overrides. Rebuild the catalog and restart after data changes. No database or API keys are required.
-
-Open the [planner](http://127.0.0.1:8000/), [Swagger UI](http://127.0.0.1:8000/docs/) or [OpenAPI JSON](http://127.0.0.1:8000/openapi.json). Try Oklahoma City, OK to Chicago, IL. Click a purchase to see its position, then select **Fit route**. The address bar contains a temporary map link.
-
-For Docker, prepare the data directory as above. The container rebuilds the catalog from the mounted CSV on startup.
+**Windows (PowerShell)**
 
 ```powershell
+py -3.13 start.py
+```
+
+**macOS or Linux**
+
+```sh
+python3.13 start.py
+```
+
+The launcher creates a local `.venv`, installs the pinned dependencies, builds the station catalog locally and starts Django. Keep the terminal open. If port 8000 is busy, add `--port 8001` and use that port in the links below. Stop with Ctrl+C.
+
+1. Open [Milewise](http://127.0.0.1:8000/) and click **Plan trip** for Oklahoma City to Chicago.
+2. Select a purchase to see its marker, or switch to **Lowest fuel cost** to compare plans.
+3. Open [Swagger UI](http://127.0.0.1:8000/docs/) and use **Try it out** to send a request. The [OpenAPI schema](http://127.0.0.1:8000/openapi.json) is also available.
+
+**Demo data** — The bundled [sample CSV](planner/sample.csv) contains fictional stations and prices for demonstration. The API returns `sample_data: true` and the map labels the estimate. The driving route comes from OSRM. The demo uses the same importer, optimizer and range checks as the assessment dataset. Coverage is limited, so some routes may have gaps exceeding 500 miles. Internet access is needed for dependency installation, live routing, map tiles and browser libraries.
+
+### Using the original assessment data
+
+The private assessment file is excluded from Git. To evaluate the original data, place it at `data/fuel-prices-for-be-assessment.csv` and run the same launcher again. It automatically chooses the original file instead of the demo. Check for `sample_data: false`. The two datasets are never mixed.
+
+The optional `python -m planner.fetch_exits` command downloads a large pinned [Travel Mapping archive](https://github.com/TravelMapping/HighwayData/tree/c7b9dc597ede04da2da06d23d8af43fa25f879cb) for improved interstate exit estimates. Run it with the virtual environment's Python only if you want this extra precision with the original CSV, then restart the launcher. Without it, the planner uses city estimates and any local overrides. Prices, stop counts and totals can differ from the full-data examples below.
+
+### Manual setup and Docker
+
+If you prefer to manage your own Python environment, run the following in an activated Python 3.13 virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python -m planner.catalog
+python manage.py runserver 127.0.0.1:8000 --noreload
+```
+
+For Docker, the default image includes the demo. To use the original CSV, add a volume mount for your local `data` directory at `/app/data`.
+
+```sh
 docker build -t milewise .
-docker run --rm -p 127.0.0.1:8000:8000 -v "${PWD}/data:/app/data" milewise
+docker run --rm -p 127.0.0.1:8000:8000 milewise
 ```
 
 ## HTTP contract
@@ -66,7 +94,7 @@ Errors use `{"error":"message"}`. The API returns 400 for invalid input or disco
 
 ## How planning works
 
-1. **Prepare the catalog.** Trim the CSV, filter invalid prices and unknown places, and retain the lowest eligible retail price per OPIS ID. The file has no fuel grade, so prices are treated as comparable. The supplied 8,151 rows yielded 6,626 stations, 905 duplicate rows and 620 unmatched or invalid rows.
+1. **Prepare the catalog.** Trim the CSV, filter invalid prices and unknown places, and retain the lowest eligible retail price per OPIS ID. The file has no fuel grade, so prices are treated as comparable. The original assessment's 8,151 rows yielded 6,626 stations, 905 duplicate rows and 620 unmatched or invalid rows.
 2. **Estimate locations.** An optional `data/coordinates.json` maps OPIS ID strings to numeric `[longitude, latitude]` pairs. Reviewed overrides take precedence. Otherwise use a unique state, interstate and exit match within 15 miles of the postal city. This produced 2,982 exit estimates. The remaining 3,644 use median [ZIP coordinates](https://pypi.org/project/zipcodes/). Exit markers identify interchanges. Neither estimate verifies the pump location.
 3. **Request one route.** Local city lookup avoids geocoding calls. One OSRM driving request supplies the full line and road distance. A half-degree spatial grid narrows the search. Match stations against short chords, accumulate progress along the underlying geometry and scale to OSRM mileage. A station within 15 miles supplies a departure price at mile zero. Other candidates must be within five miles of the line.
 4. **Minimize cost.** Price fuel from mile zero with a 50-gallon tank at 10 MPG. Sort by mile, keep the cheapest coincident offer and find the next strictly cheaper station with a monotonic stack. Treat the destination as free. If a cheaper price is reachable, buying more than needed to reach it wastes money. Otherwise filling up displaces equal or more expensive purchases. Carry unused fuel forward. This is exact for divisible fuel on the fixed projected route and takes O(n log n) including sorting.
@@ -77,9 +105,9 @@ Errors use `{"error":"message"}`. The API returns 400 for invalid input or disco
 
 ## Verification and timings
 
-Run `python manage.py test` in the environment. The offline suite uses mocks and temporary CSVs. It includes 150 seeded price sequences compared with an independent dynamic program, exact range and over-range tests, provider errors, projection, validation and cache behavior.
+After the launcher has installed dependencies, run `.venv\Scripts\python manage.py test` on Windows or `.venv/bin/python manage.py test` on macOS/Linux. The offline suite uses mocks and temporary CSVs. It includes 150 seeded price sequences compared with an independent dynamic program, exact range and over-range tests, provider errors, projection, validation and cache behavior.
 
-Run `python benchmark.py` against a fresh local server with the full catalog and exit files. It sends HTTP requests, checks the map response, recomputes expense and replays every leg. The table records one uncached POST per route and the median of five subsequent full-plan hits on Windows with Python 3.13.7 and Django's development server. Timings include receiving JSON over loopback. Browser rendering and map tiles are excluded. The first route also loads the catalog.
+Run `python benchmark.py` from the activated virtual environment against a fresh local server in either mode. It sends HTTP requests, checks the map response, recomputes expense and replays every leg. The table uses the **original assessment CSV and optional highway files**. It records one uncached POST per route and the median of five subsequent full-plan hits on Windows with Python 3.13.7 and Django's development server. Timings include receiving JSON over loopback. Browser rendering and map tiles are excluded. The first route also loads the catalog.
 
 | Route | Miles | Practical cost | CSV stops | Uncached | Cached median |
 | --- | ---: | ---: | ---: | ---: | ---: |

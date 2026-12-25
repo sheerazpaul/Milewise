@@ -23,7 +23,7 @@ def check(result):
     stops = ([result["starting_fuel"]] if result["starting_fuel"] else []) + result[
         "fuel_stops"
     ]
-    assert not result["sample_data"] and stops[0]["mile"] == 0
+    assert isinstance(result["sample_data"], bool) and stops[0]["mile"] == 0
     for i, stop in enumerate(stops):
         end = stops[i + 1]["mile"] if i + 1 < len(stops) else result["distance_miles"]
         leg = D(str(end)) - D(str(stop["mile"]))
@@ -64,6 +64,8 @@ def measure(base):
                 print(
                     "initial ms",
                     round(elapsed, 1),
+                    "dataset",
+                    "demo" if trip["sample_data"] else "assessment",
                     "routing hit",
                     trip["routing_cache_hit"],
                     "miles",

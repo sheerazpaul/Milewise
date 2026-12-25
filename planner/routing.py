@@ -232,7 +232,10 @@ def plan(start, finish, mode="practical", departure_price_usd=None):
         plan_cache_hit=False,
         routing_cache_hit=hit,
         sample_data=data["sample"],
-        assumptions=f"{departure} Other stops within 5 mi. "
+        assumptions=(
+            "Demo with fictional stations and prices. " if data["sample"] else ""
+        )
+        + f"{departure} Other stops within 5 mi. "
         "Exit or city estimates unless overridden. Excludes detours. USD, 10 mpg, 500 mi range.",
     )
 

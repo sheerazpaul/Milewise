@@ -293,3 +293,38 @@ class CatalogFailures(SimpleTestCase):
             )
         self.assertEqual(response.status_code, 503)
         self.assertIn("catalog", response.json()["error"])
+
+
+class SetupTests(SimpleTestCase):
+    @patch("builtins.print")
+    def test_demo_and_full_catalog_selection(self, _print):
+        import json
+        import tempfile
+
+        from .catalog import SAMPLE, prepare
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "data"
+            with (
+                patch("planner.catalog.cities", return_value={"TULSA,OK": [-96, 36]}),
+                patch("planner.catalog.exits.index", return_value={}) as index,
+            ):
+                prepare(folder)
+                catalog_file = folder / "catalog.json"
+                demo = json.loads(catalog_file.read_text())
+                self.assertTrue(demo["sample"])
+                self.assertTrue(demo["stations"][0]["id"].startswith("DEMO-"))
+                self.assertTrue(SAMPLE.is_file())
+                index.assert_not_called()
+                full = folder / "fuel-prices-for-be-assessment.csv"
+                full.write_text(
+                    "OPIS Truckstop ID,Truckstop Name,Address,City,State,Retail Price\n1,Station,Main,Tulsa,OK,3.25\n"
+                )
+                prepare(folder)
+                actual = json.loads(catalog_file.read_text())
+                self.assertFalse(actual["sample"])
+                self.assertEqual([s["id"] for s in actual["stations"]], ["1"])
+                full.write_text("bad headers\n")
+                with self.assertRaises(ValueError):
+                    prepare(folder)
+                self.assertEqual(json.loads(catalog_file.read_text()), actual)
